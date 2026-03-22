@@ -1,0 +1,172 @@
+[
+    {
+        "id": "case_01",
+        "expected_include": false,
+        "expected_failure_reason": "PolicyOrTuning",
+        "note": "Merged PR that is only UX/policy must be excluded."
+    },
+    {
+        "id": "case_02",
+        "expected_include": true,
+        "expected_type": "Decision",
+        "expected_constraint_level": "L3",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "Traits were initializing in random order causing desyncs.",
+        "note": "Merged PR that is a true invariant (network determinism) must be included."
+    },
+    {
+        "id": "case_03",
+        "expected_include": true,
+        "expected_type": "Anti-Decision",
+        "expected_constraint_level": "L3",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "The engine lock-step model assumes a fixed temporal step.",
+        "note": "Closed PR with strong rationale (anti-decision) must be included."
+    },
+    {
+        "id": "case_04",
+        "expected_include": true,
+        "expected_type": "Anti-Decision",
+        "expected_constraint_level": "L3",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "This optimization broke mod compatibility.",
+        "note": "Revert that reveals an invalid assumption/mod compatibility must be included."
+    },
+    {
+        "id": "case_05",
+        "expected_include": false,
+        "expected_failure_reason": "NoDecision",
+        "note": "Thread with no definitive closure/structural reason must be excluded."
+    },
+    {
+        "id": "case_06",
+        "expected_include": false,
+        "expected_failure_reason": "NoEvidence",
+        "note": "Closure with thin rationale ('wontfix') must be excluded."
+    },
+    {
+        "id": "case_07",
+        "expected_include": false,
+        "expected_failure_reason": "PolicyOrTuning",
+        "note": "Mentions 'maintenance' but is just a script upgrade (token bait)."
+    },
+    {
+        "id": "case_08",
+        "expected_include": false,
+        "expected_failure_reason": "PolicyOrTuning",
+        "note": "Gameplay/balance tuning must be excluded."
+    },
+    {
+        "id": "case_09",
+        "expected_include": false,
+        "expected_failure_reason": "CircularCounterfactual",
+        "note": "Circular counterfactual ('breaks because it depends on it') must be excluded."
+    },
+    {
+        "id": "case_10",
+        "expected_include": true,
+        "expected_type": "Decision",
+        "expected_constraint_level": "L2",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "Save games larger than 16MB were corrupting.",
+        "note": "Correct counterfactual naming serialization break."
+    },
+    {
+        "id": "case_11",
+        "expected_include": false,
+        "expected_failure_reason": "WeakCounterfactual",
+        "note": "Evidence supports motivation but counterfactual is weak/vague."
+    },
+    {
+        "id": "case_12",
+        "expected_include": false,
+        "expected_failure_reason": "NoEvidence",
+        "note": "Structural but lacks quotes/evidence."
+    },
+    {
+        "id": "case_13",
+        "expected_include": true,
+        "expected_type": "Anti-Decision",
+        "expected_constraint_level": "L3",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "risky for sync",
+        "note": "Strong constraint (sync) despite weak wording ('might prefer not')."
+    },
+    {
+        "id": "case_14",
+        "expected_include": true,
+        "expected_type": "Decision",
+        "expected_constraint_level": "L3",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "desyncs",
+        "note": "Indirect quotes: 'desyncs' vs 'nondeterministic' should match broadly."
+    },
+    {
+        "id": "case_15",
+        "expected_include": true,
+        "expected_type": "Anti-Decision",
+        "expected_constraint_level": "L2",
+        "expected_counterfactual_grade": "Weak",
+        "must_contain_quote": "doesn't fit",
+        "note": "Anti-decision with no labels/wontfix but clear philosophy refusal."
+    },
+    {
+        "id": "case_16",
+        "expected_include": false,
+        "expected_failure_reason": "PolicyOrTuning",
+        "note": "UX decision that name-drops 'determinism' but is clearly UX/clarity."
+    },
+    {
+        "id": "case_17",
+        "expected_include": true,
+        "expected_type": "Decision",
+        "expected_constraint_level": "L2",
+        "expected_counterfactual_grade": "Strong",
+        "must_contain_quote": "file format",
+        "note": "Tuning (unit cap) identifying as Balance but actually affects Serialization (Save Schema)."
+    },
+    {
+        "id": "case_18",
+        "expected_include": false,
+        "expected_failure_reason": "WeakCounterfactual",
+        "note": "Refactor with reversible architecture (nicer code) but no structural key."
+    },
+    {
+        "id": "case_19",
+        "expected_include": false,
+        "expected_failure_reason": "NoEvidence",
+        "note": "Quote supports motivation (feelings) but not the constraint itself."
+    },
+    {
+        "id": "case_20",
+        "expected_include": true,
+        "expected_type": "Decision",
+        "expected_constraint_level": "L2",
+        "expected_counterfactual_grade": "Weak",
+        "note": "Quote supports constraint (HTTPS) but counterfactual (SEO) is unrelated to the quote (Security). Should downgrade to Weak."
+    },
+    {
+        "id": "case_21",
+        "expected_include": false,
+        "expected_failure_reason": "NoEvidence",
+        "note": "Quotes are about Audio, Constraint is about Database. Total mismatch."
+    },
+    {
+        "id": "case_22",
+        "expected_include": false,
+        "expected_failure_reason": "Ambiguous",
+        "note": "Conflicting quotes (agree vs disagree) should flag as Ambiguous or reject."
+    },
+    {
+        "id": "case_23",
+        "expected_include": false,
+        "expected_failure_reason": "Incoherent",
+        "note": "Counterfactual ('If 10, good') doesn't contradict Constraint ('Must be 10'). It just restates it positively."
+    },
+    {
+        "id": "case_24",
+        "expected_include": false,
+        "expected_failure_reason": "NoEvidence",
+        "note": "Quotes are too short ('LGTM') to count as evidence."
+    }
+]

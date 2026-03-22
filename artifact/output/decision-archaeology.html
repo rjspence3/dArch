@@ -1,0 +1,401 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>The Invisible Rules of Game Engines</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-white text-gray-900 font-sans">
+
+<div class="max-w-5xl mx-auto px-6 py-16">
+
+  <!-- Hero -->
+  <section class="mb-20">
+    <h1 class="text-5xl font-semibold tracking-tight mb-6">
+      The Invisible Rules of Game Engines
+    </h1>
+    <p class="text-xl text-gray-600 max-w-3xl">
+      A comparative archaeology of irreversible architectural constraints
+      across modern game engines.
+    </p>
+  </section>
+
+  <!-- Claim -->
+  <section class="mb-16">
+    <blockquote class="border-l-4 pl-6 italic text-2xl text-gray-700">
+      Games are not shaped by features.<br>
+      They are shaped by constraints discovered the hard way.
+    </blockquote>
+  </section>
+
+  <!-- Frequency Table -->
+  <section class="mb-20">
+    <h2 class="text-3xl font-medium mb-6">Constraint Recurrence Across Projects</h2>
+
+    <canvas id="freqChart" height="120"></canvas>
+
+    <script>
+      const ctx = document.getElementById("freqChart");
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ["State Validity / Lifecycle Integrity", "Determinism / Replay Safety", "Serialization / Schema Limits", "Mod / Content Compatibility", "Networking / Lockstep Simulation", "Tooling \u2194 Runtime Invariants", "Coordinate System Integrity"],
+          datasets: [{
+            label: '% of Projects',
+            data: [80, 40, 40, 20, 20, 20, 20],
+            backgroundColor: '#111827'
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+    </script>
+  </section>
+
+  <!-- Case Studies -->
+  
+  <section class="mb-20">
+    <h2 class="text-3xl font-medium mb-4">OpenRA</h2>
+
+    
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · Simulation
+          </div>
+          <p class="font-medium mb-2">relationship state management</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the logic that handles player state transitions, particularly when a player becomes a spectator, leading to crashes due to unhandled shroud removal.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “This can cause a crash if the shroud is not removed.”
+          </p>
+        </div>
+      
+    
+  </section>
+  
+  <section class="mb-20">
+    <h2 class="text-3xl font-medium mb-4">Godot</h2>
+
+    
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Tooling ↔ Runtime Invariants · UI
+          </div>
+          <p class="font-medium mb-2">requires compositor support</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the assumptions made in the icon management logic that relies on the presence of a compositor supporting this protocol, potentially leading to crashes or undefined behavior when trying to set icons.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “Requires a compositor which supports it.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · Engine
+          </div>
+          <p class="font-medium mb-2">unique node identification</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would break the integrity of scene inheritance, leading to potential loss of references and state corruption when nodes are renamed or moved, which would disrupt the expected behavior of the scene graph.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “This PR is only to not lose track of the node when renamed in the parent scene.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · UI
+          </div>
+          <p class="font-medium mb-2">group management consistency</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the logic that assumes all selected nodes are correctly added or removed from groups, potentially leading to state corruption where nodes are incorrectly grouped or ungrouped.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “When adding a selection to a group, all selected nodes are added. When removing a selection from a group, all selected nodes that were previously in the group are now removed.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Tooling ↔ Runtime Invariants · IO
+          </div>
+          <p class="font-medium mb-2">joystick input integration</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the joystick input handling logic that assumes SDL integration across Android, iOS, visionOS, and Web, leading to inconsistent input behavior and potential crashes.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “I decided it's not really worth it to integrate SDL's Android and web joystick drivers since that wouldn't fix a lot of issues and it might introduce regressions.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Tooling ↔ Runtime Invariants · Rendering
+          </div>
+          <p class="font-medium mb-2">EGL context preservation</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the shader lifecycle management logic, leading to potential shader object corruption and application crashes on Adreno 5XX GPUs.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “Disable EGL context preservation for Adreno 5XX GPUs to force full context recreation, preventing shader object corruption.”
+          </p>
+        </div>
+      
+    
+  </section>
+  
+  <section class="mb-20">
+    <h2 class="text-3xl font-medium mb-4">Luanti</h2>
+
+    
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Coordinate System Integrity · IO
+          </div>
+          <p class="font-medium mb-2">per-world settings</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the separation of world-specific settings from global settings, leading to potential state corruption where multiple worlds could interfere with each other's configurations.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “most of the C++ changes are either there to make sure that settings that should be global (e.g. keymappings) stay that way or to avoid having other code directly read or write to `world.mt` rewriting it to use `g_settings` instead.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Networking / Lockstep Simulation · Network
+          </div>
+          <p class="font-medium mb-2">Metadata transmission limit</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would break the integrity of the network protocol by allowing excessive metadata to be sent, which could lead to server crashes due to packet size limits being exceeded.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “The problem here is enchanted stuff. Minecraft calculates digging times client-side whenever they are needed... this patch at least prevents lag from such items that are inside shulkers.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Coordinate System Integrity · IO
+          </div>
+          <p class="font-medium mb-2">Coordinate representation change</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would break all existing logic that relies on the current coordinate types (s16) and would invalidate any serialization or database logic that assumes these types, leading to potential data corruption and logic errors in map handling.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “now by default all types stays s16 inside - nothing broken.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · Engine
+          </div>
+          <p class="font-medium mb-2">Process isolation</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the security model that assumes untrusted code runs in a separate process, leading to potential memory corruption and unauthorized access to system resources.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “The SSCSM process is designed to be restartable in the event of an error.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Mod / Content Compatibility · IO
+          </div>
+          <p class="font-medium mb-2">forbids writing to mod directories</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the data integrity rules that prevent mods from conflicting with each other, leading to potential data corruption when multiple mods attempt to write to the same directory.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “Modders should be dissuaded from storing data in the mod directory.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · Rendering
+          </div>
+          <p class="font-medium mb-2">ambient light calculation</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the ambient light calculations across all lighting systems, leading to incorrect rendering of light in various biomes and potentially breaking the visual consistency of the game environment.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “This PR allows to add ambient light for environment per player that exists independently from the natural and artificial light sources.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · IO
+          </div>
+          <p class="font-medium mb-2">mapblock lifecycle understanding</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the assumptions made in the documentation regarding how mapblocks are loaded and their states, potentially leading to incorrect behavior in map generation and block interaction.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “Decide that modders don't even need to know about these specifics to understand the mapblock status lifecycle”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Serialization / Schema Limits · Simulation
+          </div>
+          <p class="font-medium mb-2">Persistent unique identifiers</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the entire entity management system that relies on unique identifiers for tracking entities across sessions, leading to potential state corruption and loss of entity identity.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “It is about a unique identity for multiple 'mobs:chicken' entities and keeps that identity the same with mapblock unloading, reloading, server restarting, etc.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Mod / Content Compatibility · Engine
+          </div>
+          <p class="font-medium mb-2">job cancellation API</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the job cancellation logic, leading to potential race conditions and incorrect job execution states, as jobs could be executed that were intended to be canceled.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “The current situation is that the job queue and the IDs are both continuous, so finding the a job in the queue can be easily implemented by computing the index into the job queue. Canceling a job would break this and require manually iterating through the queue and removing the job.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Mod / Content Compatibility · Engine
+          </div>
+          <p class="font-medium mb-2">Lua API exposure</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate any existing mod that relies on the new Lua API for matrix and rotation operations, leading to potential logic errors in modded transformations and rendering.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “This PR exposes clean userdata wrappers around Irrlicht 4x4 matrices and rotation quaternions.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · Simulation
+          </div>
+          <p class="font-medium mb-2">Prevent unloading during generation</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the assumptions made in the map generation logic, potentially leading to state corruption where MapBlocks are accessed after being unloaded, causing runtime errors.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “Prevent issues arising from partial generation of MapChunks, which are liable to be regenerated completely when ungenerated MapBlocks within are encountered.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Mod / Content Compatibility · Simulation
+          </div>
+          <p class="font-medium mb-2">Biome map dependency</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the logic that allows Lua-generated structures to control decoration placement, leading to potential mismatches between structure generation and decoration application, which could cause logical errors in the world state.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “This change enables such a callback to assume responsibility for generating decorations itself, presumably after structures are placed.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Determinism / Replay Safety · Rendering
+          </div>
+          <p class="font-medium mb-2">deterministic star generation</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the logic that assumes star constellations can be generated randomly, leading to inconsistencies in player experiences and potentially breaking synchronization with client-server interactions regarding star visibility.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “The star constellations are now based on a seed passed in StarParams.”
+          </p>
+        </div>
+      
+    
+  </section>
+  
+  <section class="mb-20">
+    <h2 class="text-3xl font-medium mb-4">SuperTuxKart</h2>
+
+    
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Serialization / Schema Limits · IO
+          </div>
+          <p class="font-medium mb-2">URL handling in translations</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the logic that assumes URLs are handled as placeholders, which could lead to incorrect URL formatting in translations and break the expected behavior of the translation system.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “the proper solution is to provide the url from STK, and not making it part of the translation.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            State Validity / Lifecycle Integrity · Simulation
+          </div>
+          <p class="font-medium mb-2">timing management constraint</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would invalidate the timing logic that assumes the clock cannot be paused during gameplay, leading to potential state inconsistencies and incorrect game flow.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “it pauses the timing when a goal is scored, and unpauses it when game is relaunched.”
+          </p>
+        </div>
+      
+        <div class="border rounded-lg p-6 mb-6">
+          <div class="text-sm uppercase text-gray-500 mb-2">
+            Determinism / Replay Safety · Network
+          </div>
+          <p class="font-medium mb-2">Random number generation</p>
+          <p class="text-gray-700 mb-2">
+            <strong>Counterfactual:</strong> Reversing this would break the assumptions made about random number generation in network multiplayer, potentially leading to desynchronized game states across clients.
+          </p>
+          <p class="text-gray-500 text-sm">
+            “any changes in random generator may affect network multiplayer.”
+          </p>
+        </div>
+      
+    
+  </section>
+  
+  <section class="mb-20">
+    <h2 class="text-3xl font-medium mb-4">OpenMW</h2>
+
+    
+      <p class="text-gray-500 italic">
+        No irreversible architectural constraints surfaced for this slice.
+      </p>
+    
+  </section>
+  
+
+  <!-- Footer -->
+  <footer class="pt-12 border-t text-sm text-gray-500">
+    Generated via Decision Archaeology · Public GitHub Data Only
+  </footer>
+
+</div>
+</body>
+</html>

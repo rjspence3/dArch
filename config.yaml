@@ -1,0 +1,73 @@
+# config.yaml - Default configuration for Decision Archaeology
+
+github:
+  # Stop fetching when this many rate limit requests remain
+  rate_limit_buffer: 100
+  # Number of retry attempts for failed requests
+  retry_attempts: 3
+  # Base for exponential backoff (seconds)
+  retry_backoff_base: 2
+  # Maximum items per API page
+  per_page: 100
+  # Request timeout (seconds)
+  timeout: 30
+
+repositories:
+  - "OpenRA/OpenRA"
+  - "godotengine/godot"
+  - "OpenMW/openmw"
+  - "minetest/minetest"
+  - "supertuxkart/stk-code"
+
+normalization:
+  constraint_classes:
+    - "Determinism / Replay Safety"
+    - "State Validity / Lifecycle Integrity"
+    - "Integer vs Floating-Point Math"
+    - "Serialization / Schema Limits"
+    - "Mod / Content Compatibility"
+    - "Coordinate System Integrity"
+    - "Networking / Lockstep Simulation"
+    - "Tooling ↔ Runtime Invariants"
+
+extraction:
+  # OpenAI model for extraction tasks
+  model: "gpt-4o-mini-2024-07-18"
+  # Maximum tokens per extraction request
+  max_tokens: 2000
+  # Temperature for extraction (lower = more deterministic)
+  temperature: 0.2
+  # Discard extractions below this confidence
+  confidence_threshold: 0.6
+  # PRs to batch per extraction request
+  batch_size: 5
+  # Retry attempts for OpenAI API
+  retry_attempts: 3
+  # Timeout per request (seconds)
+  timeout: 60
+
+analysis:
+  # Focus on final N% of discussion for decision extraction
+  discussion_tail_percent: 30
+  # Time window (hours) for "proximity to closure"
+  authority_proximity_hours: 24
+  # Minimum comments to consider a PR "discussed"
+  min_comments_for_discussion: 3
+
+database:
+  # SQLite database path (relative to project root or absolute)
+  path: "./data/darch.db"
+
+output:
+  # Directory for generated timelines
+  directory: "./output"
+  # Overwrite existing files
+  overwrite: false
+  # Include raw JSON alongside markdown
+  include_json: true
+
+logging:
+  # Logging level: DEBUG, INFO, WARNING, ERROR
+  level: INFO
+  # Log file path (null for stdout only)
+  file: "./logs/darch.log"

@@ -1,0 +1,45 @@
+{
+  "name": "Godot",
+  "constraints": [
+    {
+      "class": "Tooling \u2194 Runtime Invariants",
+      "constraint": "requires compositor support",
+      "subsystem": "UI",
+      "counterfactual": "Reversing this would invalidate the assumptions made in the icon management logic that relies on the presence of a compositor supporting this protocol, potentially leading to crashes or undefined behavior when trying to set icons.",
+      "evidence": "Requires a compositor which supports it.",
+      "type": "Decision"
+    },
+    {
+      "class": "State Validity / Lifecycle Integrity",
+      "constraint": "unique node identification",
+      "subsystem": "Engine",
+      "counterfactual": "Reversing this would break the integrity of scene inheritance, leading to potential loss of references and state corruption when nodes are renamed or moved, which would disrupt the expected behavior of the scene graph.",
+      "evidence": "This PR is only to not lose track of the node when renamed in the parent scene.",
+      "type": "Decision"
+    },
+    {
+      "class": "State Validity / Lifecycle Integrity",
+      "constraint": "group management consistency",
+      "subsystem": "UI",
+      "counterfactual": "Reversing this would invalidate the logic that assumes all selected nodes are correctly added or removed from groups, potentially leading to state corruption where nodes are incorrectly grouped or ungrouped.",
+      "evidence": "When adding a selection to a group, all selected nodes are added. When removing a selection from a group, all selected nodes that were previously in the group are now removed.",
+      "type": "Anti-Decision"
+    },
+    {
+      "class": "Tooling \u2194 Runtime Invariants",
+      "constraint": "joystick input integration",
+      "subsystem": "IO",
+      "counterfactual": "Reversing this would invalidate the joystick input handling logic that assumes SDL integration across Android, iOS, visionOS, and Web, leading to inconsistent input behavior and potential crashes.",
+      "evidence": "I decided it's not really worth it to integrate SDL's Android and web joystick drivers since that wouldn't fix a lot of issues and it might introduce regressions.",
+      "type": "Anti-Decision"
+    },
+    {
+      "class": "Tooling \u2194 Runtime Invariants",
+      "constraint": "EGL context preservation",
+      "subsystem": "Rendering",
+      "counterfactual": "Reversing this would invalidate the shader lifecycle management logic, leading to potential shader object corruption and application crashes on Adreno 5XX GPUs.",
+      "evidence": "Disable EGL context preservation for Adreno 5XX GPUs to force full context recreation, preventing shader object corruption.",
+      "type": "Anti-Decision"
+    }
+  ]
+}

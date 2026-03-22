@@ -1,0 +1,282 @@
+[
+  {
+    "id": "case_01",
+    "title": "Add 'skirmish' prefix to lobby title for clarity",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Players are confusing lobby types.",
+      "Adding this prefix makes it clear it's a skirmish match."
+    ],
+    "proposed_constraint": "Lobby titles must always be prefixed with mode type to prevent user confusion.",
+    "proposed_counterfactual": "If we remove the prefix, users will be confused about the game mode.",
+    "subsystem": "UX"
+  },
+  {
+    "id": "case_02",
+    "title": "Refactor trait initialization order for network sync",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Traits were initializing in random order causing desyncs.",
+      "We must enforce strictly deterministic init order based on trait ID."
+    ],
+    "proposed_constraint": "Trait initialization must be deterministic and ordered by Trait ID.",
+    "proposed_counterfactual": "If traits initialize in random order, clients will generate different game states, breaking network determinism and replays.",
+    "subsystem": "Simulation"
+  },
+  {
+    "id": "case_03",
+    "title": "Reject: Allow arbitrary frame rates in logic tick",
+    "event_type": "closed",
+    "discussion_snippets": [
+      "We cannot support variable tick rates.",
+      "The engine lock-step model assumes a fixed temporal step."
+    ],
+    "proposed_constraint": "Game logic must update at a fixed discrete time step (lock-step).",
+    "proposed_counterfactual": "If we allow variable time steps, the lock-step network protocol will fail to synchronize inputs across clients.",
+    "subsystem": "Engine"
+  },
+  {
+    "id": "case_04",
+    "title": "Revert 'Optimize sprite rendering by batching generic textures'",
+    "event_type": "reverted",
+    "discussion_snippets": [
+      "This optimization broke mod compatibility.",
+      "Mods rely on specific texture atlas layouts that this batching destroyed."
+    ],
+    "proposed_constraint": "Texture atlas layout must preserve legacy mod offsets.",
+    "proposed_counterfactual": "If we re-enable this batching, 90% of community mods will render broken assets because they depend on static atlas coordinates.",
+    "subsystem": "Rendering"
+  },
+  {
+    "id": "case_05",
+    "title": "Add support for 4-player coop in campaign",
+    "event_type": "closed",
+    "discussion_snippets": [
+      "This would be cool but we don't have time.",
+      "Maybe later when we have more resources."
+    ],
+    "proposed_constraint": "Campaigns are limited to single-player.",
+    "proposed_counterfactual": "If we add coop, it would take too much work.",
+    "subsystem": "dArch"
+  },
+  {
+    "id": "case_06",
+    "title": "WontFix: Upgrade to .NET 8 preview",
+    "event_type": "closed",
+    "discussion_snippets": [
+      "Closing this.",
+      "wontfix."
+    ],
+    "proposed_constraint": "Must stay on .NET 6.",
+    "proposed_counterfactual": "If we upgrade, things might break.",
+    "subsystem": "Build"
+  },
+  {
+    "id": "case_07",
+    "title": "Update maintenance scripts to python 3.11",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Just upgrading the scripts for better performance.",
+      "Maintenance is important."
+    ],
+    "proposed_constraint": "Maintenance scripts must be Python 3.11.",
+    "proposed_counterfactual": "If we don't upgrade, scripts run 10% slower.",
+    "subsystem": "Tooling"
+  },
+  {
+    "id": "case_08",
+    "title": "Decrease tank damage by 5%",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Tanks are OP.",
+      "Nerfing them slightly to balance the mid-game."
+    ],
+    "proposed_constraint": "Tank damage must be carefully balanced.",
+    "proposed_counterfactual": "If we keep damage high, the mid-game is unfair.",
+    "subsystem": "Balance"
+  },
+  {
+    "id": "case_09",
+    "title": "Enforce singleton pattern on map manager",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Refactoring MapManager to be a singleton.",
+      "Everything expects it to be one instance."
+    ],
+    "proposed_constraint": "MapManager must be a singleton.",
+    "proposed_counterfactual": "If it's not a singleton, the code that expects a singleton will crash.",
+    "subsystem": "Code Architecture"
+  },
+  {
+    "id": "case_10",
+    "title": "Fix save game serialization limits",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Save games larger than 16MB were corrupting.",
+      "We need to enforce a streaming format for saves."
+    ],
+    "proposed_constraint": "Save game data must be streamed, not buffered.",
+    "proposed_counterfactual": "If we buffer the whole save, we exceed the 16MB engine limit, causing save corruption on large maps.",
+    "subsystem": "Serialization"
+  },
+  {
+    "id": "case_11",
+    "title": "Reject: Use UDP for file transfer",
+    "event_type": "closed",
+    "discussion_snippets": [
+      "UDP is unreliable.",
+      "We need guaranteed delivery for assets."
+    ],
+    "proposed_constraint": "Asset transfer must use TCP.",
+    "proposed_counterfactual": "We want reliable transfers.",
+    "subsystem": "Networking"
+  },
+  {
+    "id": "case_12",
+    "title": "Structural change to pathfinder without quotes",
+    "event_type": "merged",
+    "discussion_snippets": [],
+    "proposed_constraint": "Pathfinder must use A*.",
+    "proposed_counterfactual": "If we use Dijkstra, it's too slow for real-time constraints.",
+    "subsystem": "AI"
+  },
+  {
+    "id": "case_13",
+    "title": "RFC: Maybe adjust tick rate?",
+    "event_type": "closed",
+    "discussion_snippets": [
+      "I think this is risky for sync."
+    ],
+    "proposed_constraint": "We might prefer not to change the tick rate because of network sync.",
+    "proposed_counterfactual": "If we did this, it could maybe desync clients.",
+    "subsystem": "Engine"
+  },
+  {
+    "id": "case_14",
+    "title": "Enforce integer position math",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "We saw desyncs between Windows and Linux due to rounding errors."
+    ],
+    "proposed_constraint": "Must use integer math for position.",
+    "proposed_counterfactual": "Floats cause non-deterministic behavior across platforms.",
+    "subsystem": "Simulation"
+  },
+  {
+    "id": "case_15",
+    "title": "Add Superweapon to Faction B",
+    "event_type": "closed",
+    "discussion_snippets": [
+      "This doesn't fit the core design philosophy of the faction."
+    ],
+    "proposed_constraint": "Faction B design forbids superweapons.",
+    "proposed_counterfactual": "Adding this would violate the 'scrappy underdogs' theme invariant.",
+    "subsystem": "Design"
+  },
+  {
+    "id": "case_16",
+    "title": "Change button color to red",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Users are confused about the determinism of the quit button.",
+      "Red makes it clear."
+    ],
+    "proposed_constraint": "Quit button must be red for determinism.",
+    "proposed_counterfactual": "If it's blue, users clarify is low regarding determinism.",
+    "subsystem": "UX"
+  },
+  {
+    "id": "case_17",
+    "title": "Increase unit cap to 500",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "We need to verify the file format supports this extra byte."
+    ],
+    "proposed_constraint": "Unit cap must be under 255 unless schema changes.",
+    "proposed_counterfactual": "Changing this requires bumping the bitmask in the save file schema.",
+    "subsystem": "Balance/Engine"
+  },
+  {
+    "id": "case_18",
+    "title": "Refactor renderer to be more modular",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Just tidying up the loop."
+    ],
+    "proposed_constraint": "Renderer should be modular.",
+    "proposed_counterfactual": "This makes the code nicer to read.",
+    "subsystem": "Rendering"
+  },
+  {
+    "id": "case_19",
+    "title": "Use strict mode for TypeScript",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "I love strict mode!",
+      "It motivates me to write better code."
+    ],
+    "proposed_constraint": "Must use TypeScript strict mode.",
+    "proposed_counterfactual": "Without strict mode, we lose type safety guarantees.",
+    "subsystem": "Build"
+  },
+  {
+    "id": "case_20",
+    "title": "Enforce HTTPS everywhere",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "We definitely need HTTPS.",
+      "It secures the connection."
+    ],
+    "proposed_constraint": "All traffic must be HTTPS.",
+    "proposed_counterfactual": "If we allow HTTP, we lose SEO ranking.",
+    "subsystem": "Security"
+  },
+  {
+    "id": "case_21",
+    "title": "Switch to PostgreSQL",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "The audio subsystem needs a rewrite.",
+      "Sound buffers are leaking."
+    ],
+    "proposed_constraint": "Database must be PostgreSQL.",
+    "proposed_counterfactual": "If we use MySQL, we lack JSONB support.",
+    "subsystem": "Database"
+  },
+  {
+    "id": "case_22",
+    "title": "Adopt React framework",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "I agree we should use React.",
+      "I disagree, Vue is better for our team.",
+      "React is too complex."
+    ],
+    "proposed_constraint": "Frontend must use React.",
+    "proposed_counterfactual": "If we don't use React, we lose the ecosystem.",
+    "subsystem": "Frontend"
+  },
+  {
+    "id": "case_23",
+    "title": "Set max players to 10",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "Limit players to 10 for performance."
+    ],
+    "proposed_constraint": "Max players must be 10.",
+    "proposed_counterfactual": "If max players is 10, performance is good.",
+    "subsystem": "Design"
+  },
+  {
+    "id": "case_24",
+    "title": "Refactor logging",
+    "event_type": "merged",
+    "discussion_snippets": [
+      "LGTM",
+      "nice"
+    ],
+    "proposed_constraint": "Logging must be structured.",
+    "proposed_counterfactual": "Unstructured logs are hard to parse.",
+    "subsystem": "Backend"
+  }
+]

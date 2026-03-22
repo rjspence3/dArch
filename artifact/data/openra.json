@@ -1,0 +1,13 @@
+{
+  "name": "OpenRA",
+  "constraints": [
+    {
+      "class": "State Validity / Lifecycle Integrity",
+      "constraint": "relationship state management",
+      "subsystem": "Simulation",
+      "counterfactual": "Reversing this would invalidate the logic that handles player state transitions, particularly when a player becomes a spectator, leading to crashes due to unhandled shroud removal.",
+      "evidence": "This can cause a crash if the shroud is not removed.",
+      "type": "Anti-Decision"
+    }
+  ]
+}

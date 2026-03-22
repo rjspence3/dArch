@@ -1,0 +1,20 @@
+{
+  "labels": [
+    "State Validity / Lifecycle Integrity",
+    "Determinism / Replay Safety",
+    "Serialization / Schema Limits",
+    "Mod / Content Compatibility",
+    "Networking / Lockstep Simulation",
+    "Tooling \u2194 Runtime Invariants",
+    "Coordinate System Integrity"
+  ],
+  "percentages": [
+    80,
+    40,
+    40,
+    20,
+    20,
+    20,
+    20
+  ]
+}
