@@ -59,3 +59,17 @@ htmlcov/
 .pytest_cache/
 .nyc_output/
 
+
+# SQLite databases (can be regenerated with darch init)
+*.db
+*.sqlite
+*.sqlite3
+
+# AI scaffolding / internal planning docs
+.claude/
+CLAUDE.md
+AGENTS.md
+AUDIT_*.md
+DECISIONS.md
+MIGRATION-NOTES.md
+HANDOFF-*.md
