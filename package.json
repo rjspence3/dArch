@@ -1,6 +1,7 @@
 {
   "name": "darch-ui",
   "version": "0.1.0",
+  "description": "Reconstructs architectural decision timelines from public GitHub history",
   "private": true,
   "scripts": {
     "dev": "next dev",
